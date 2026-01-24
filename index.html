@@ -1,1 +1,66 @@
-<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>CAPM Simulator</title></head><body><h1>CAPM Mobile Simulator</h1><p>Package base</p><script src='app.js'></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>CAPM Mobile Simulator</title>
+  <style>
+    :root{
+      --bg:#f5f5f7;--card:#fff;--text:#111827;--muted:#6b7280;
+      --border:rgba(0,0,0,.08);--shadow:0 10px 28px rgba(0,0,0,.06);
+      --blue:#0a84ff;--ok:#16a34a;--bad:#dc2626;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto}
+    .top{position:sticky;top:0;background:rgba(245,245,247,.9);backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);padding:12px}
+    .title{font-weight:800}
+    .wrap{max-width:760px;margin:0 auto;padding:16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;
+      box-shadow:var(--shadow);padding:16px}
+    .segment{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:4px;gap:4px}
+    .segment button{border:0;background:none;padding:8px 12px;border-radius:999px;font-weight:700}
+    .segment .active{background:var(--blue);color:#fff}
+    .opt{border:1px solid var(--border);border-radius:14px;padding:12px;margin-top:10px}
+    .opt.correct{background:#e6f6ea;border-color:#86efac}
+    .opt.wrong{background:#fee2e2;border-color:#fecaca}
+    .hidden{display:none}
+    .footer{position:fixed;bottom:0;left:0;right:0;background:rgba(245,245,247,.9);
+      border-top:1px solid var(--border);padding:12px}
+    button.primary{background:var(--blue);color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:800}
+  </style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="title">CAPM Mobile Simulator</div>
+    <div class="segment">
+      <button id="modeRandom" class="active">Aleatório</button>
+      <button id="modeSeq">Sequencial</button>
+      <button id="modePMBOK">PMBOK 7</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="setup" class="card">
+    <label>Quantidade</label>
+    <input id="qty" type="number" value="10" min="2" max="200"/>
+    <br/><br/>
+    <button id="start" class="primary">Começar</button>
+  </div>
+
+  <div id="quiz" class="card hidden">
+    <div id="qtext"></div>
+    <div id="opts"></div>
+  </div>
+</div>
+
+<div class="footer hidden" id="footer">
+  <button id="next" class="primary">Próxima</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

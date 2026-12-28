@@ -1,14 +1,8 @@
-# CAPM Mobile Simulator (Apple-style, Mobile-first)
+# Simulado CAPM
 
-Este site roda 100% estático (GitHub Pages) e usa `questions.json` na raiz.
+Página estática (GitHub Pages) para estudar para a prova CAPM: simulado cronometrado, treino por tema e revisão de erros.
 
-## Arquivos
-- index.html
-- app.js
-- questions.json (seu banco completo) — **não incluso neste pacote por limitação do ambiente**
-- questions.sample.json (amostra, só para testar)
+- `index.html`: o aplicativo inteiro.
+- `questoes.enc`: banco de questões criptografado (AES-GCM). Abre com o código de acesso, digitado uma vez em cada aparelho.
 
-## Como publicar
-1) Suba `index.html`, `app.js` e (mantenha) o seu `questions.json` na raiz do repositório.
-2) Abra: https://SEUUSUARIO.github.io/NOMEDOREPO/
-3) Hard refresh: Cmd/Ctrl + Shift + R (desktop) ou use aba anônima (celular).
+O progresso fica salvo no navegador do aparelho.

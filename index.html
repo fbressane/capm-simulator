@@ -1,237 +1,349 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>CAPM Mobile Simulator</title>
-  <style>
-    :root{
-      --bg:#f5f5f7;
-      --card:#ffffff;
-      --text:#111827;
-      --muted:#6b7280;
-      --border:rgba(17,24,39,.10);
-      --shadow:0 10px 28px rgba(17,24,39,.06);
-      --blue:#0a84ff;
-      --ok:#16a34a;
-      --bad:#dc2626;
-      --pill:#eef2ff;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    .wrap{max-width:780px;margin:0 auto;padding:16px 14px 92px;}
-    .topbar{
-      position:sticky; top:0; z-index:10;
-      background: rgba(245,245,247,.82);
-      backdrop-filter: blur(12px);
-      border-bottom:1px solid var(--border);
-      padding: 10px 14px;
-    }
-    .title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px}
-    .sub{margin:4px 0 0;color:var(--muted);font-size:12px}
-    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-    .chip{
-      display:inline-flex;align-items:center;gap:8px;
-      padding:7px 10px;border:1px solid var(--border);border-radius:999px;
-      background: rgba(255,255,255,.72);
-      font-size:12px;color:var(--text);
-    }
-    .chip b{font-size:12px}
-    .card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:18px;
-      box-shadow:var(--shadow);
-      padding:14px;
-    }
-    .tiny{font-size:12px;color:var(--muted)}
-    .controls{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .controls .full{grid-column:1/-1}
-    label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
-    select,input{
-      width:100%;padding:12px 12px;border-radius:12px;border:1px solid var(--border);
-      background:#fff;color:var(--text);outline:none;font-size:14px;
-    }
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulado CAPM</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbd5dc" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#4a1f2c" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Simulado CAPM">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1115);--ink:light-dark(#26242b,#f6eef0);--soft:light-dark(#625c66,#c2b1b7);--pink:light-dark(#fbd5dc,#4a1f2c);--pale:light-dark(#fdeef1,#2a171d);--line:light-dark(#dc7f92,#94495b);--red:light-dark(#b81d43,#ff8ea6);--on:light-dark(#fff,#1c1115)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:21px}
+p{margin:0}[hidden]{display:none!important}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.b{min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--ink);background:none;font-weight:700}
+.b.k{background:var(--ink);color:var(--bg)}.b:disabled{opacity:.4;cursor:default}
+.b:not(:disabled):hover{border-color:var(--red)}
+.sm{font-size:15px;color:var(--soft)}
+select,input[type=search]{width:100%;min-height:44px;border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 10px}
+label.f{display:block;font-size:15px}label.f>*{margin-top:3px}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:20px;height:20px;accent-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* topo */
+.top{background:var(--pink)}
+nav{display:flex;gap:4px 22px;align-items:center;flex-wrap:wrap;min-height:56px}
+nav a{color:inherit;text-decoration:none;font-weight:700;padding:10px 0}nav a[aria-current]{border-bottom:3px solid var(--red)}
+nav .sm{margin-left:auto;color:var(--ink)}
+.hero{padding-block:14px 34px}.hero>p{margin:8px 0 22px;max-width:62ch}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.7fr);gap:14px}
+.go>*{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.go .big{font:700 46px/1 "Barlow Semi Condensed",sans-serif}.go .b{margin-top:auto;align-self:start}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fs label:first-child{grid-column:1/-1}
+.resume{background:var(--ink);color:var(--bg);border-radius:10px;padding:14px 18px;margin-bottom:14px;justify-content:space-between}
+.resume .b{border-color:var(--bg)}.resume .b.k{background:var(--bg);color:var(--ink)}
+@media(max-width:900px){.go{grid-template-columns:1fr 1fr}.go form{grid-column:1/-1}}
+@media(max-width:480px){.go{gap:10px}.go>*{padding:14px}}
+/* cartão-resposta */
+.sheet{padding-block:36px 20px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:10px 0 8px;font-size:15px}.key span{display:flex;align-items:center;gap:7px}
+.dom{margin-top:26px}.dom>header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-bottom:3px solid var(--line);padding-bottom:6px}
+.th{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.th b{display:block;line-height:1.25}
+.bs{display:flex;flex-wrap:wrap;gap:4px}
+.o{display:inline-block;flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:none;padding:0}
+.o.r{background:var(--ink);border-color:var(--ink)}
+.o.x{border-color:var(--red);background:linear-gradient(45deg,transparent 43%,var(--red) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--red) 43% 57%,transparent 57%)}
+.o.m{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
+button.o:hover{border-color:var(--ink)}
+@media(max-width:760px){.th{grid-template-columns:minmax(0,1fr) auto}.th .bs{grid-column:1/-1;grid-row:2}}
+.hist{background:var(--pale);margin-top:30px;padding-block:32px}
+.hist li{display:grid;grid-template-columns:minmax(0,1fr) 5em;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist ul,.lst{list-style:none;margin:14px 0 0;padding:0}.hist strong{font-size:24px;text-align:right}
+footer{padding-block:26px 40px}
+/* prova */
+.bar{position:sticky;top:0;background:var(--pink);z-index:2}.bar .w{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;min-height:60px;padding-block:6px}
+.bar .t{margin-left:auto;font:700 26px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ses{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding-block:28px 60px;align-items:start}
+.q{max-width:760px;width:100%}.q .t{font-size:clamp(19px,2.4vw,22px);line-height:1.45;margin:10px 0 20px;white-space:pre-line;font-weight:700}
+.op{display:grid;gap:10px;border:0;padding:0;margin:0}
+.op label{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;min-height:52px}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op i{font:700 16px/30px "Barlow Semi Condensed",sans-serif;width:34px;height:34px;border:2px solid var(--line);border-radius:50%;text-align:center}
+.op.mu i{border-radius:7px}
+.op label:hover{background:var(--pale)}.op label:has(:checked){border-color:var(--ink)}.op label:has(:checked) i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.op label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.op .good{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.op .bad{border-style:dashed;border-color:var(--red)!important}
+.op em{display:block;font-size:15px;font-style:normal;font-weight:700}.op .bad em{color:var(--red)}
+.mt{display:grid;gap:12px}.mt>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+@media(max-width:560px){.mt>div{grid-template-columns:1fr;gap:6px}}
+.fb{background:var(--pale);border-radius:10px;padding:18px;margin-top:18px;display:grid;gap:10px}.fb h3{color:var(--ink)}.fb.no h3{color:var(--red)}
+.fb .n{border-top:1px solid var(--line);padding-top:10px;font-size:16px}
+.act{position:sticky;bottom:0;background:var(--bg);padding:12px 0;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}.act .k{margin-left:auto}
+.nav{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.nv{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin-top:10px}
+.nv button{height:44px;border:2px solid var(--line);border-radius:22px;background:none;padding:0;font-size:15px}
+.nv .a{background:var(--ink);color:var(--bg);border-color:var(--ink)}.nv .x{border:2px dashed var(--red);color:var(--red)}.nv .m{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}.nv [aria-current]{outline:3px solid var(--red);outline-offset:1px}
+@media(max-width:980px){.ses{grid-template-columns:minmax(0,1fr);gap:24px}.nav{position:static;max-height:none}.q{max-width:none}}
+/* resultado e banco */
+.res{padding-block:34px 60px}.score{font:700 clamp(84px,18vw,150px)/.9 "Barlow Semi Condensed",sans-serif;margin:14px 0}
+.br{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 6em;gap:4px 16px;align-items:center;padding:9px 0}.br div{height:16px;border:2px solid var(--line);border-radius:8px;overflow:hidden}.br div i{display:block;height:100%;background:var(--ink)}.br span:last-child{text-align:right}
+@media(max-width:600px){.br{grid-template-columns:1fr auto}.br div{grid-column:1/-1;grid-row:2}}
+.lst details{border-bottom:1px solid var(--line)}.lst summary{padding:12px 0;cursor:pointer;display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}.lst summary::-webkit-details-marker{display:none}.lst .in{padding:0 0 18px 32px;display:grid;gap:8px}
+.lst .in ul{margin:0;padding-left:20px}
+.flt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:18px 0}@media(max-width:700px){.flt{grid-template-columns:1fr 1fr}.flt label:first-child{grid-column:1/-1}}
+dialog{border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);max-width:440px;width:calc(100% - 32px);padding:22px}dialog::backdrop{background:#1c1115aa}dialog p{margin:10px 0 18px}
+</style></head><body>
+<main id="app"><div class="top"><div class="w hero"><h1>Simulado CAPM</h1><p id="boot">Carregando as questões…</p></div></div></main>
+<dialog id="dlg"><h3 id="dt"></h3><p id="dp"></p><div class="row"><button class="b k" id="dy"></button><button class="b" id="dn">Voltar</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={F:'Fundamentos e tailoring',I:'Integração e mudanças',L:'Liderança, equipe e recursos',S:'Partes interessadas e comunicação',Q:'Qualidade',R:'Riscos',P:'Aquisições',E:'Escopo e EAP',T:'Cronograma',C:'Custos e valor agregado',A:'Métodos ágeis',B:'Análise de negócios'};
+// Pesos do Exam Content Outline do PMI
+const D=[{k:'d1',n:'Fundamentos de gerenciamento de projetos',w:36,t:'FILSQRP'},{k:'d2',n:'Metodologias preditivas',w:17,t:'ETC'},{k:'d3',n:'Metodologias ágeis',w:20,t:'A'},{k:'d4',n:'Análise de negócios',w:27,t:'B'}];
+const domOf=t=>D.findIndex(d=>d.t.includes(t));
+let Q=[],by={},ses=null,pg=0,tick=null,flt={s:'',t:'',f:''};
+const pref={t:'',n:'20',p:'novas',e:true};
+const KEY='capm-v1';
+const blank=()=>({s:{},m:{},h:[],r:0});
+let st=blank();
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const keep=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+// s[id]=[acertos, erros, último certo, quando]; m[id]=[marcada, quando]; h=simulados; r=quando zerou
+function merge(a,b){
+  const r=Math.max(a.r||0,b.r||0),o={s:{},m:{},h:[],r};
+  for(const x of[a,b]){
+    for(const i in x.s||{})if(x.s[i][3]>r&&!(o.s[i]&&o.s[i][3]>=x.s[i][3]))o.s[i]=[...x.s[i]];
+    for(const i in x.m||{})if(x.m[i][1]>r&&!(o.m[i]&&o.m[i][1]>=x.m[i][1]))o.m[i]=[...x.m[i]];
+    for(const h of x.h||[])if(h.at>r&&!o.h.some(y=>y.at===h.at))o.h.push(JSON.parse(JSON.stringify(h)));
+  }
+  o.h.sort((p,q)=>q.at-p.at);o.h.length=Math.min(o.h.length,60);return o;
+}
+const sig=x=>[x.r||0,...Object.keys(x.s||{}).sort().map(i=>i+':'+x.s[i][3]),...Object.keys(x.m||{}).sort().map(i=>i+'m'+x.m[i][1]),...(x.h||[]).map(h=>h.at).sort()].join();
+let ref=null,cloud=false,remote='',busy=false,tm=null,sync='local';
+function save(){keep(KEY,st);queue()}
+function queue(){if(!cloud)return;clearTimeout(tm);tm=setTimeout(push,1500)}
+async function push(){
+  if(busy||!cloud)return;const s=sig(st);if(s===remote)return;busy=true;
+  try{await ref.set(JSON.parse(JSON.stringify(st)));remote=s;sync='ok'}catch{sync='erro'}
+  busy=false;note();if(sync==='ok'&&sig(st)!==remote)queue();
+}
+function note(){const e=$('sync');if(e)e.textContent={ok:'Progresso salvo na sua conta',erro:'Sem conexão: salvo só neste aparelho',local:'Progresso salvo neste aparelho'}[sync]}
+async function connect(){
+  try{
+    const c=window.claude;if(!c?.use)return;
+    const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    ref=db.doc('data/users/'+id+'/progress');
+    ref.onSnapshot(sn=>{
+      const d=sn.exists?sn.data():blank(),before=sig(st);
+      if(sn.metadata?.fromCache&&!sn.exists)return;
+      st=merge(st,d);keep(KEY,st);
+      if(!sn.metadata?.fromCache){cloud=true;sync='ok';remote=sig(d);if(sig(st)!==remote)queue()}
+      if(sig(st)!==before&&!ses?.open&&view()!=='banco')render();else note();
+    },()=>{sync='erro';note()});
+  }catch{}
+}
+const stat=i=>st.s[i]?(st.s[i][2]?'r':'x'):'';
+const mk=i=>!!st.m[i]?.[0];
+const word={r:'última resposta certa',x:'última resposta errada','':'não respondida'};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const inTheme=(q,t)=>!t||(t[0]==='d'?D.find(d=>d.k===t).t.includes(q.t):q.t===t);
+const themeOpts=v=>`<option value="">Todos os temas</option>`+D.map(d=>`<optgroup label="${d.n}">${d.t.length>1?`<option value="${d.k}">Domínio inteiro</option>`:''}${[...d.t].map(t=>`<option value="${t}">${T[t]}</option>`).join('')}</optgroup>`).join('').replace(`value="${v}"`,`value="${v}" selected`);
+const view=()=>location.hash==='#banco'?'banco':'inicio';
 
-    .segment{
-      display:inline-flex;
-      border:1px solid var(--border);
-      border-radius:999px;
-      padding:4px;
-      background:rgba(255,255,255,.8);
-      gap:4px;
-    }
-    .segment button{
-      border:0;background:transparent;
-      padding:8px 12px;border-radius:999px;
-      font-weight:700;font-size:13px;
-      color:var(--text);
-      cursor:pointer;
-      touch-action: manipulation;
-    }
-    .segment button.active{
-      background: var(--blue);
-      color:#fff;
-    }
+function ask(t,p,y){return new Promise(ok=>{const d=$('dlg');$('dt').textContent=t;$('dp').textContent=p;$('dy').textContent=y;d.returnValue='';$('dy').onclick=()=>d.close('s');$('dn').onclick=()=>d.close('');d.onclose=()=>ok(d.returnValue==='s');d.showModal()})}
+const go=()=>scrollTo(0,0);
 
-    .btn{
-      width:100%;
-      padding:13px 14px;
-      border-radius:14px;
-      border:1px solid var(--border);
-      background: rgba(10,132,255,.10);
-      color: var(--blue);
-      font-weight:800;
-      font-size:14px;
-      cursor:pointer;
-      user-select:none;
-      touch-action: manipulation;
-    }
-    .btn.primary{
-      background: var(--blue);
-      border-color: rgba(10,132,255,.35);
-      color:#fff;
-    }
-    .btn:disabled{opacity:.5;cursor:not-allowed;}
+/* sessão */
+function start(kind,name,ids,min){
+  const perm={};for(const i of ids){const q=by[i],n=(q.o||q.l).length,a=[...Array(n).keys()];perm[i]=q.l?mix(a):pref.e?mix(a):a}
+  ses={kind,name,ids,perm,ans:{},done:{},i:0,left:min?min*60:0,min:min||0,open:true,end:false,used:0};
+  hold();render();go();
+}
+const hold=()=>keep(KEY+'-ses',ses&&!ses.end?ses:null);
+const right=(q,a)=>q.l?!!a&&q.a.every((v,k)=>a[k]===v):!!a&&a.length===q.a.length&&q.a.every(v=>a.includes(v));
+const has=(q,a)=>!!a&&(q.l?a.some(v=>v>=0):a.length>0);
+const full=(q,a)=>!!a&&(q.l?q.a.every((_,k)=>a[k]>=0):a.length===q.a.length);
+function log(i,ok){const o=st.s[i]||[0,0,0,0];st.s[i]=[o[0]+(ok?1:0),o[1]+(ok?0:1),ok?1:0,Date.now()]}
+function exam(n,min,name){
+  let ids=[];const c=D.map(d=>Math.floor(n*d.w/100));let r=n-c.reduce((a,b)=>a+b);
+  D.map((d,k)=>[n*d.w/100-c[k],k]).sort((a,b)=>b[0]-a[0]).slice(0,r).forEach(x=>c[x[1]]++);
+  D.forEach((d,k)=>ids.push(...mix(Q.filter(q=>d.t.includes(q.t))).slice(0,c[k]).map(q=>q.id)));
+  start('simulado',name,mix(ids),min);
+}
+function pick(){
+  let a=mix(Q.filter(q=>inTheme(q,pref.t)));
+  if(pref.p==='erradas')a=a.filter(q=>stat(q.id)==='x');
+  if(pref.p==='marcadas')a=a.filter(q=>mk(q.id));
+  if(pref.p==='novas'){const w=q=>({'':0,x:1,r:2})[stat(q.id)];a.sort((x,y)=>w(x)-w(y))}
+  return(pref.n==='0'?a:a.slice(0,+pref.n)).map(q=>q.id);
+}
+async function begin(f){if(ses&&!ses.end&&!await ask('Começar outra sessão?',`"${ses.name}" está em andamento e será descartado.`,'Descartar e começar'))return;f()}
+function finish(){
+  if(!ses||ses.end)return;clearInterval(tick);
+  const at=Date.now(),d={};let ok=0;
+  for(const i of ses.ids){const q=by[i],g=right(q,ses.ans[i]),k='d'+(domOf(q.t)+1);d[k]=d[k]||[0,0];d[k][1]++;if(g){d[k][0]++;ok++}
+    if(ses.kind==='simulado'&&has(q,ses.ans[i]))log(i,g)}
+  ses.end=true;ses.res={ok,n:ses.ids.length,d};
+  if(ses.kind==='simulado')st.h.unshift({at,name:ses.name,ok,n:ses.ids.length,d,sec:Math.round(ses.used)});
+  save();hold();render();go();
+}
+async function endAsk(){
+  if(ses.kind==='simulado'){const v=ses.ids.filter(i=>!full(by[i],ses.ans[i])).length;
+    if(await ask('Entregar o simulado?',v?`${v===1?'Falta 1 questão':'Faltam '+v+' questões'} sem resposta completa. Elas contam como erradas.`:'Todas as questões foram respondidas.','Entregar'))finish();return}
+  ses.ids=ses.ids.filter(i=>ses.done[i]);if(!ses.ids.length){ses=null;hold();render();go();return}finish();
+}
+function clock(){
+  clearInterval(tick);if(!ses||!ses.open||ses.end||ses.review)return;let t=Date.now(),c=0;
+  tick=setInterval(()=>{const n=Date.now(),s=(n-t)/1000;t=n;ses.used+=s;
+    if(ses.min){ses.left-=s;const e=$('clk');if(e)e.textContent=hms(ses.left);if(ses.left<=0){$('dlg').close?.();finish();return}}
+    if(++c%5===0)hold()},1000);
+}
+const hms=s=>{s=Math.max(0,Math.ceil(s));const h=s/3600|0,m=s%3600/60|0;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+const pct=(a,b)=>b?Math.round(100*a/b):0;
 
-    .qhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-    .qmeta{color:var(--muted);font-size:12px}
-    .qtext{margin:10px 0 0;font-size:16px;line-height:1.35;font-weight:750}
-    .opts{margin-top:12px;display:flex;flex-direction:column;gap:10px}
-    .opt{
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:12px 12px;
-      background:#fff;
-      font-size:14px;
-      line-height:1.3;
-      cursor:pointer;
-    }
-    .opt:active{transform: scale(.99)}
-    .opt.correct{border-color: rgba(22,163,74,.45); background: rgba(22,163,74,.08);}
-    .opt.wrong{border-color: rgba(220,38,38,.45); background: rgba(220,38,38,.08);}
-    .opt.dim{opacity:.55}
+function answerText(q,a){return q.l?q.r.map((r,k)=>`${r} → ${q.l[a[k]]??'—'}`):a.map(k=>q.o[k])}
+function noteHTML(q){
+  if(!q.f)return'';
+  const alt=q.p?`"${answerText(q,q.p).join('; ')}"`:'';
+  return`<p class="n">${q.f==='c'?`<b>Gabarito corrigido.</b> ${q.p?`O PDF marca ${esc(alt)}. `:''}`:`<b>Questão discutível.</b> A resposta aceita aqui é a do PDF, mas ${esc(alt)} também tem bons argumentos. `}${esc(q.w)}</p>`;
+}
+function feedback(q,a){
+  const ok=right(q,a);
+  return`<div class="fb ${ok?'':'no'}" id="fb" tabindex="-1"><h3>${ok?'Resposta certa':has(q,a)?'Resposta errada':'Sem resposta'}</h3>${ok?'':`<div><b>Correta:</b> ${answerText(q,q.a).map(esc).join(q.l?'<br>':'; ')}</div>`}<p>${esc(q.e)}</p>${noteHTML(q)}</div>`;
+}
+const many={2:'Escolha duas',3:'Escolha três'};
+function qHTML(){
+  const id=ses.ids[ses.i],q=by[id],a=ses.ans[id],show=ses.end||ses.done[id],P=ses.perm[id];
+  let body;
+  if(q.l)body=`<div class="mt">${q.r.map((r,k)=>`<div><label for="m${k}">${esc(r)}${show&&(a?.[k]!==q.a[k])?`<br><b>→ ${esc(q.l[q.a[k]])}</b>`:''}</label><select id="m${k}" data-m="${k}" ${show?'disabled':''}><option value="-1">Escolha…</option>${P.map(x=>`<option value="${x}" ${a?.[k]===x?'selected':''}>${esc(q.l[x])}</option>`).join('')}</select></div>`).join('')}</div>`;
+  else{const mu=q.a.length>1;
+    body=`<fieldset class="op ${mu?'mu':''}"><legend class="sm" ${mu?'':'hidden'}>${many[q.a.length]||''}</legend>${P.map((x,k)=>{const s=a?.includes(x),g=q.a.includes(x);
+      return`<label class="${show?(g?'good':s?'bad':''):''}"><input type="${mu?'checkbox':'radio'}" name="op" id="op${k}" value="${x}" ${s?'checked':''} ${show?'disabled':''}><i>${'ABCDE'[k]}</i><span>${esc(q.o[x])}${show&&(g||s)?`<em>${g?(s?'Correta, você marcou':'Correta'):'Você marcou'}</em>`:''}</span></label>`}).join('')}</fieldset>`}
+  const last=ses.i===ses.ids.length-1,wait=ses.kind==='treino'&&!show;
+  return`<p class="sm">${ses.kind==='treino'||ses.end?T[q.t]+' · questão':'Questão'} ${q.n} (nº ${q.id} no PDF)</p><div class="t" lang="en" id="qt" tabindex="-1">${esc(q.q)}</div><div lang="en">${body}</div>${show?feedback(q,a):''}
+  <div class="act"><button class="b" id="bp" ${ses.i?'':'disabled'}>Anterior</button><button class="b" id="bm" aria-pressed="${mk(id)}">${mk(id)?'Desmarcar':'Marcar'}</button>
+  <button class="b k" id="bn" ${wait&&!full(q,a)?'disabled':''}>${wait?'Responder':last?(ses.end?'Ver resultado':ses.kind==='treino'?'Concluir':'Entregar'):'Próxima'}</button></div>`;
+}
+function navHTML(){return ses.ids.map((i,k)=>{const q=by[i],show=ses.end||ses.done[i],a=ses.ans[i],c=show?(right(q,a)?'a':'x'):has(q,a)?'a':'';
+  return`<button data-j="${k}" class="${c} ${mk(i)?'m':''}" ${k===ses.i?'aria-current="true"':''} aria-label="Questão ${k+1}${show?(c==='a'?', certa':', errada'):c?', respondida':', em branco'}${mk(i)?', marcada':''}">${k+1}</button>`}).join('')}
+function drawQ(f){$('q').innerHTML=qHTML();$('nv').innerHTML=navHTML();$('pos').textContent=`${ses.i+1} de ${ses.ids.length}`;if(f==='q'){go();$('qt').focus({preventScroll:true})}if(f==='fb'){$('fb').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})}}
+function sesHTML(){return`<div class="bar"><div class="w"><b>${esc(ses.name)}</b><span id="pos"></span>${ses.min&&!ses.end?`<span class="t" id="clk" role="timer">${hms(ses.left)}</span>`:'<span class="t"></span>'}${ses.end?'<button class="b" id="bx">Resultado</button>':`<button class="b" id="bz">Pausar</button><button class="b" id="be">${ses.kind==='treino'?'Encerrar':'Entregar'}</button>`}</div></div>
+<div class="w ses"><section class="q" id="q"></section><aside class="nav"><h3>Folha de respostas</h3><div class="nv" id="nv"></div></aside></div>`}
+function next(){
+  const id=ses.ids[ses.i],q=by[id];
+  if(ses.kind==='treino'&&!ses.end&&!ses.done[id]){if(!full(q,ses.ans[id]))return;ses.done[id]=1;log(id,right(q,ses.ans[id]));save();hold();drawQ('fb');return}
+  if(ses.i===ses.ids.length-1){if(ses.end){ses.review=false;render();go()}else endAsk();return}
+  ses.i++;hold();drawQ('q');
+}
+function mark(i){st.m[i]=[mk(i)?0:1,Date.now()];save()}
 
-    .feedback{
-      margin-top:12px;
-      border-radius:14px;
-      border:1px solid var(--border);
-      padding:12px;
-      font-size:13px;
-      line-height:1.35;
-      background: #fafafa;
-    }
-    .feedback.ok{border-color: rgba(22,163,74,.35);}
-    .feedback.bad{border-color: rgba(220,38,38,.35);}
-
-    .footerbar{
-      position:fixed; left:0; right:0; bottom:0;
-      background: rgba(245,245,247,.86);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      z-index:10;
-    }
-    .footergrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:780px;margin:0 auto;}
-    .hidden{display:none;}
-    .divider{height:1px;background:var(--border);margin:12px 0;}
-  </style>
-</head>
-<body>
-
-  <div class="topbar">
-    <div class="wrap" style="padding:0;max-width:780px;">
-      <p class="title">CAPM Mobile Simulator</p>
-      <p class="sub">1 questão por vez · feedback imediato · estilo clean</p>
-
-      <div class="row" style="justify-content:space-between;">
-        <div class="row" style="margin-top:0;">
-          <span class="chip"><b id="chipProgress">0/0</b> <span class="tiny">progresso</span></span>
-          <span class="chip"><b id="chipScore">0 ✓ · 0 ✕</b> <span class="tiny">sessão</span></span>
-          <span class="chip"><b id="chipDomain">Domínio: —</b></span>
-        </div>
-
-        <div class="segment" aria-label="Modo de ordem">
-          <button id="modeRandom" class="active" type="button">Aleatório</button>
-          <button id="modeSeq" type="button">Sequencial</button>
-          <button id="modePMBOK" type="button">PMBOK 7</button>
-        </div>
-      </div>
-
-      <div class="tiny" id="modeHint" style="margin-top:8px;"></div>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <section id="setupCard" class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-        <div>
-          <div style="font-weight:900;font-size:16px;">Configurar rodada</div>
-          <div class="tiny">Depois é só tocar na alternativa. O feedback aparece na hora.</div>
-        </div>
-        <button class="btn" id="btnResetTotals" type="button" style="width:auto;padding:10px 12px;">Zerar sessão</button>
-      </div>
-
-      <div class="controls">
-        <div class="full">
-          <label for="domain">Domínio</label>
-          <select id="domain">
-            <option value="all">Todos (aleatório)</option>
-            <option value="I">I. Fundamentals & Core Concepts</option>
-            <option value="II">II. Predictive (Plan-Based)</option>
-            <option value="III">III. Agile Frameworks</option>
-            <option value="IV">IV. Business Analysis</option>
-          </select>
-        </div>
-
-        <div class="full">
-          <label for="keywords">Palavra-chave (opcional)</label>
-          <input id="keywords" placeholder="Ex.: stakeholder, sprint, EVM" />
-        </div>
-
-        <div>
-          <label for="qty">Quantidade</label>
-          <input type="number" id="qty" min="2" max="200" value="15" />
-        </div>
-        <div>
-          <label for="dummy"> </label>
-          <button class="btn primary" id="btnStart" type="button">Começar</button>
-        </div>
-
-        <div class="full tiny" id="status"></div>
-      </div>
-    </section>
-
-    <div style="height:12px"></div>
-
-    <section id="quizCard" class="card hidden">
-      <div class="qhead">
-        <div class="qmeta" id="qMetaLeft">Questão</div>
-        <div class="qmeta" id="qMetaRight">—</div>
-      </div>
-
-      <div class="qtext" id="qText">…</div>
-      <div class="opts" id="qOptions"></div>
-
-      <div id="feedbackBox" class="feedback hidden"></div>
-
-      <div class="divider"></div>
-      <div class="tiny" id="hintBox">Toque em uma alternativa para responder.</div>
-    </section>
-  </div>
-
-  <div class="footerbar hidden" id="footerBar">
-    <div class="footergrid">
-      <button class="btn" id="btnQuit" type="button">Sair</button>
-      <button class="btn primary" id="btnNext" type="button" disabled>Próxima</button>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-</html>
+/* telas */
+function resHTML(){
+  const r=ses.res,wr=r.n-r.ok;
+  return`<div class="top"><div class="w res" style="padding-bottom:30px"><h1>${esc(ses.name)}</h1><p class="score">${pct(r.ok,r.n)}%</p><p>${r.ok} de ${r.n} certas${ses.used>=60?` em ${Math.round(ses.used/60)} min`:''}. O PMI não divulga a nota de corte. Como meta de estudo, busque 75% ou mais em cada domínio.</p></div></div>
+  <div class="w res"><h2>Resultado por domínio</h2><div style="margin:14px 0 26px">${D.map(d=>{const x=r.d[d.k];return x?`<div class="br"><span>${d.n}</span><div><i style="width:${pct(x[0],x[1])}%"></i></div><span>${x[0]} de ${x[1]}</span></div>`:''}).join('')}</div>
+  <div class="row">${wr?'<button class="b k" id="rw">Revisar as erradas</button><button class="b" id="rt">Refazer as erradas</button>':''}<button class="b" id="ra">Revisar todas</button><button class="b" id="rh">Voltar ao início</button></div></div>`;
+}
+function top(v){return`<nav class="w"><a href="#inicio" ${v==='inicio'?'aria-current="page"':''}>Início</a><a href="#banco" ${v==='banco'?'aria-current="page"':''}>Banco de questões</a><span class="sm" id="sync"></span></nav>`}
+function homeHTML(){
+  const seen=Q.filter(q=>stat(q.id)),ok=seen.filter(q=>stat(q.id)==='r').length;
+  const opt=(o,v)=>o.map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('');
+  return`<div class="top">${top('inicio')}<div class="w hero"><h1>Simulado CAPM</h1><p>${Q.length} questões do seu PDF, reorganizadas por tema, com explicação em português.</p>
+  ${ses&&!ses.end?`<div class="row resume"><span><b>${esc(ses.name)}</b> pausado na questão ${ses.i+1} de ${ses.ids.length}${ses.min?`, restam ${hms(ses.left)}`:''}</span><span class="row"><button class="b k" id="hc">Continuar</button><button class="b" id="hd">Descartar</button></span></div>`:''}
+  <div class="go"><section><h3>Simulado completo</h3><span class="big">150</span><p>180 minutos, no formato da prova: 36% fundamentos, 17% preditivo, 20% ágil e 27% análise de negócios.</p><button class="b k" id="h1">Começar</button></section>
+  <section><h3>Simulado curto</h3><span class="big">50</span><p>60 minutos, com a mesma proporção entre domínios. Bom para o dia a dia.</p><button class="b k" id="h2">Começar</button></section>
+  <form id="ft"><h3>Treino com correção na hora</h3><div class="fs"><label class="f">Tema<select id="pt">${themeOpts(pref.t)}</select></label><label class="f">Quantidade<select id="pn">${opt([['10','10'],['20','20'],['40','40'],['0','Todas']],pref.n)}</select></label><label class="f">Quais<select id="pp">${opt([['novas','Novas primeiro'],['erradas','Só as erradas'],['marcadas','Só as marcadas'],['todas','Sorteadas']],pref.p)}</select></label></div>
+  <label class="ck"><input type="checkbox" id="pe" ${pref.e?'checked':''}>Embaralhar as alternativas</label><p id="pm" class="sm" role="status"></p><button class="b k">Começar treino</button></form></div></div></div>
+  <div class="w sheet"><h2>${seen.length?`${seen.length} de ${Q.length} respondidas, ${pct(ok,seen.length)}% certas`:'Seu cartão-resposta está em branco'}</h2>
+  <div class="key"><span><i class="o"></i>não respondida</span><span><i class="o r"></i>certa</span><span><i class="o x"></i>errada</span><span><i class="o m"></i>marcada</span><span class="sm">Toque em uma bolinha para abrir a questão.</span></div>
+  ${D.map(d=>`<section class="dom"><header><h3>${d.n}</h3><span class="sm">${d.w}% da prova</span></header>${[...d.t].map(t=>{const a=Q.filter(q=>q.t===t),s=a.filter(q=>stat(q.id)),g=s.filter(q=>stat(q.id)==='r').length;
+    return`<div class="th"><div><b>${T[t]}</b><span class="sm">${s.length?`${g} certas em ${s.length}, de ${a.length}`:`${a.length} questões`}</span></div><div class="bs">${a.map(q=>`<button class="o ${stat(q.id)} ${mk(q.id)?'m':''}" data-q="${q.id}" title="Questão ${q.n}" aria-label="Questão ${q.n}, ${word[stat(q.id)]}${mk(q.id)?', marcada':''}"></button>`).join('')}</div><button class="b" data-t="${t}" aria-label="Treinar ${T[t]}">Treinar</button></div>`}).join('')}</section>`).join('')}</div>
+  <div class="hist"><div class="w"><h2>Simulados feitos</h2>${st.h.length?`<ul>${st.h.map(h=>`<li><span><b>${esc(h.name)}</b><br><span class="sm">${esc(new Date(h.at).toLocaleString('pt-BR',{dateStyle:'medium',timeStyle:'short'}))} · ${esc(h.ok)} de ${esc(h.n)} · ${D.map((d,k)=>h.d?.[d.k]?`${['fundamentos','preditivo','ágil','análise'][k]} ${pct(...h.d[d.k])}%`:'').filter(Boolean).join(', ')}</span></span><strong>${pct(h.ok,h.n)}%</strong></li>`).join('')}</ul>`:'<p style="margin-top:8px">Quando você entregar um simulado, a nota por domínio fica registrada aqui.</p>'}</div></div>
+  <footer class="w"><button class="b" id="hz">Zerar meu progresso</button></footer>`;
+}
+const found=()=>Q.filter(q=>inTheme(q,flt.t)&&(!flt.f||(flt.f==='m'?mk(q.id):flt.f==='g'?q.f:flt.f==='n'?!stat(q.id):stat(q.id)===flt.f))&&(!flt.s||(q.q+' '+(q.o||[...q.l,...q.r]).join(' ')+' '+q.e+' '+q.id).toLowerCase().includes(flt.s.toLowerCase())));
+function listHTML(){
+  const a=found(),n=25,m=Math.max(1,Math.ceil(a.length/n));pg=Math.min(pg,m-1);
+  return`<div class="row" style="justify-content:space-between"><b>${a.length} ${a.length===1?'questão':'questões'}</b>${a.length?'<button class="b k" id="bt">Treinar estas</button>':''}</div>
+  <div class="lst">${a.slice(pg*n,pg*n+n).map(q=>`<details><summary><i class="o ${stat(q.id)} ${mk(q.id)?'m':''}" role="img" aria-label="${word[stat(q.id)]}"></i><span><span lang="en">${esc(q.q)}</span><br><span class="sm">${T[q.t]} · questão ${q.n} (nº ${q.id} no PDF)${q.f?` · ${q.f==='c'?'gabarito corrigido':'discutível'}`:''}</span></span></summary><div class="in">${q.o?`<ul lang="en">${q.o.map((o,k)=>`<li>${q.a.includes(k)?`<b>${esc(o)} (correta)</b>`:esc(o)}</li>`).join('')}</ul>`:`<div lang="en">${answerText(q,q.a).map(esc).join('<br>')}</div>`}<p>${esc(q.e)}</p>${noteHTML(q)}</div></details>`).join('')||'<p>Nenhuma questão com esses filtros. Tente outra palavra ou outro tema.</p>'}</div>
+  ${m>1?`<div class="row" style="margin-top:18px"><button class="b" id="p0" ${pg?'':'disabled'}>Anterior</button><span>Página ${pg+1} de ${m}</span><button class="b" id="p1" ${pg<m-1?'':'disabled'}>Próxima</button></div>`:''}`;
+}
+function bankHTML(){return`<div class="top">${top('banco')}<div class="w hero" style="padding-bottom:20px"><h1>Banco de questões</h1><div class="flt"><label class="f">Buscar<input type="search" id="fs" value="${esc(flt.s)}" placeholder="critical path, EVM, nº do PDF…"></label><label class="f">Tema<select id="fx">${themeOpts(flt.t)}</select></label><label class="f">Situação<select id="ff">${[['','Todas'],['n','Não respondidas'],['x','Erradas'],['r','Certas'],['m','Marcadas'],['g','Gabarito revisto']].map(([a,b])=>`<option value="${a}" ${a===flt.f?'selected':''}>${b}</option>`).join('')}</select></label></div></div></div><div class="w" style="padding-block:20px 60px" id="ls"></div>`}
+function render(){
+  if(!Q.length)return;clearInterval(tick);
+  if(ses?.end&&!ses.review)app.innerHTML=resHTML();
+  else if(ses&&(ses.open||ses.review)){app.innerHTML=sesHTML();drawQ();clock()}
+  else if(view()==='banco'){app.innerHTML=bankHTML();$('ls').innerHTML=listHTML()}
+  else app.innerHTML=homeHTML();
+  note();
+}
+app.addEventListener('submit',e=>{e.preventDefault();const ids=pick();if(!ids.length){$('pm').textContent=pref.p==='marcadas'?'Nenhuma questão marcada neste tema.':'Nenhuma questão errada neste tema.';return}begin(()=>start('treino','Treino: '+(pref.t?(T[pref.t]||D.find(d=>d.k===pref.t).n):'todos os temas'),ids))});
+app.addEventListener('change',e=>{const t=e.target,i=t.id;
+  if(i==='pt')pref.t=t.value;if(i==='pn')pref.n=t.value;if(i==='pp')pref.p=t.value;if(i==='pe')pref.e=t.checked;
+  if(/^p[tnpe]$/.test(i)){keep(KEY+'-pref',pref);$('pm').textContent=''}
+  if(i==='fx'||i==='ff'){flt[i==='fx'?'t':'f']=t.value;pg=0;$('ls').innerHTML=listHTML()}
+  if(!ses||ses.end)return;const id=ses.ids[ses.i],q=by[id];
+  if(t.name==='op'){const v=[...app.querySelectorAll('[name=op]:checked')].map(x=>+x.value);
+    if(v.length>q.a.length){t.checked=false;return}ses.ans[id]=v}
+  else if(t.dataset.m){const a=ses.ans[id]||q.a.map(()=>-1),v=+t.value;a[t.dataset.m]=v;ses.ans[id]=a}
+  else return;
+  hold();$('nv').innerHTML=navHTML();if(ses.kind==='treino')$('bn').disabled=!full(q,ses.ans[id]);
+});
+app.addEventListener('input',e=>{if(e.target.id==='fs'){flt.s=e.target.value.trim();pg=0;$('ls').innerHTML=listHTML()}});
+app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const i=b.id;
+  if(b.dataset.j){ses.i=+b.dataset.j;hold();drawQ('q')}
+  else if(b.dataset.q)begin(()=>start('treino','Questão avulsa',[+b.dataset.q]));
+  else if(b.dataset.t)begin(()=>{const p={...pref};Object.assign(pref,{t:b.dataset.t,p:'novas',n:'0'});const ids=pick();Object.assign(pref,p);start('treino','Treino: '+T[b.dataset.t],ids)});
+  else if(i==='h1')begin(()=>exam(150,180,'Simulado completo'));
+  else if(i==='h2')begin(()=>exam(50,60,'Simulado curto'));
+  else if(i==='hc'){ses.open=true;render();go()}
+  else if(i==='hd'){if(await ask('Descartar a sessão?','As respostas ainda não entregues serão perdidas.','Descartar')){ses=null;hold();render()}}
+  else if(i==='hz'){if(await ask('Zerar o progresso?','Apaga respostas, marcações e notas de simulados em todos os seus aparelhos. Não dá para desfazer.','Zerar tudo')){st=blank();st.r=Date.now();ses=null;hold();save();render();go()}}
+  else if(i==='bn')next();
+  else if(i==='bp'){ses.i--;hold();drawQ('q')}
+  else if(i==='bm'){mark(ses.ids[ses.i]);const on=mk(ses.ids[ses.i]);b.textContent=on?'Desmarcar':'Marcar';b.setAttribute('aria-pressed',on);$('nv').innerHTML=navHTML()}
+  else if(i==='bz'){ses.open=false;hold();render();go()}
+  else if(i==='be')endAsk();
+  else if(i==='bx'){ses.review=false;render();go()}
+  else if(i==='ra'||i==='rw'){ses.all=ses.all||ses.ids;ses.ids=i==='ra'?ses.all:ses.all.filter(x=>!right(by[x],ses.ans[x]));ses.i=0;ses.review=true;render();go()}
+  else if(i==='rt'){const a=(ses.all||ses.ids).filter(x=>!right(by[x],ses.ans[x]));start('treino','Refazer erradas',mix(a))}
+  else if(i==='rh'){ses=null;render();go()}
+  else if(i==='bt'){const a=mix(found()).map(q=>q.id);begin(()=>start('treino','Treino do banco',a))}
+  else if(i==='p0'||i==='p1'){pg+=i==='p1'?1:-1;$('ls').innerHTML=listHTML();go()}
+});
+addEventListener('keydown',e=>{
+  if(!ses||!(ses.open||ses.review)||$('dlg').open||e.metaKey||e.ctrlKey||e.altKey||e.target.tagName==='SELECT')return;
+  const k='abcde'.indexOf(e.key.toLowerCase()),n=k>=0&&e.key.length===1?k:'12345'.indexOf(e.key);
+  if(e.key.length===1&&n>=0){$('op'+n)?.click();$('op'+n)?.focus()}
+  else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&$('bn')&&!$('bn').disabled){e.preventDefault();next()}
+});
+addEventListener('hashchange',()=>{if(ses&&!ses.end){ses.open=false;hold()}else ses=null;pg=0;render();go()});
+// As perguntas ficam criptografadas (AES-GCM, chave derivada do código de acesso)
+async function openBank(){
+  const r=await fetch('questoes.enc');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+  const dec=async code=>{
+    const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))));
+  };
+  const old=load(KEY+'-codigo','');if(old)try{return await dec(old)}catch{}
+  app.innerHTML='<div class="top"><div class="w hero"><h1>Simulado CAPM</h1><p>Digite seu código de acesso. Ele fica guardado neste aparelho.</p><form id="gate" style="max-width:360px;display:grid;gap:12px"><label class="f">Código de acesso<input type="search" id="code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="xxxx-xxxx-xxxx"></label><button class="b k">Abrir</button><p id="gm" role="status"></p></form></div></div>';
+  return new Promise(ok=>{$('gate').onsubmit=async e=>{e.preventDefault();e.stopPropagation();
+    const code=$('code').value.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');$('gm').textContent='Abrindo…';
+    try{const q=await dec(code);keep(KEY+'-codigo',code);ok(q)}catch{$('gm').textContent='Código incorreto. Confira e tente de novo.'}}});
+}
+async function boot(d){
+  Object.assign(pref,load(KEY+'-pref',{}));st=merge(blank(),load(KEY,blank()));
+  try{
+    Q=await openBank();for(const q of Q)by[q.id]=q;
+    ses=d?.ses||load(KEY+'-ses',null);
+    if(ses&&!ses.ids?.every(i=>by[i]))ses=null;
+    if(ses&&!d?.ses)ses.open=false;
+    render();connect();
+  }catch{$('boot').textContent='Não foi possível carregar as questões. Recarregue a página.'}
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({ses:ses?JSON.parse(JSON.stringify(ses)):null}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script></body></html>
